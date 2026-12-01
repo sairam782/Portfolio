@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { MessageCircleMore, Phone, X } from "lucide-react";
 import Orb from "./Orb";
 import { play } from "./sounds";
@@ -22,6 +23,28 @@ export default function VoiceLauncher() {
   }, []);
 
   const close = useCallback(() => setOpen(false), []);
+  const [covered, setCovered] = useState(false);
+  const pathname = usePathname();
+
+  // On a phone the dock would sit on top of key buttons (the hero's calls to action).
+  // Anything marked data-dock-clear hides the dock while it is on screen.
+  useEffect(() => {
+    const targets = document.querySelectorAll("[data-dock-clear]");
+    if (!targets.length || !("IntersectionObserver" in window)) {
+      setCovered(false);
+      return;
+    }
+    const seen = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target)));
+        setCovered(seen.size > 0);
+      },
+      { rootMargin: "0px 0px -8px 0px" }
+    );
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     const onOpen = () => launch("text");
@@ -32,7 +55,7 @@ export default function VoiceLauncher() {
   return (
     <>
       {intent && <VoicePanel open={open} intent={intent} onClose={close} onState={setState} />}
-      <div className="voice-dock" data-open={open}>
+      <div className="voice-dock" data-open={open} data-covered={covered && !open}>
         <Orb size={44} state={open ? state : "idle"} />
         {open ? (
           <button type="button" className="voice-call" aria-expanded="true" aria-controls="voice-panel" onClick={close}>

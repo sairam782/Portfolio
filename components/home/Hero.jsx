@@ -45,7 +45,7 @@ export default function Hero() {
         </Intro>
 
         <Intro delay={0.45}>
-          <div className="actions actions--center">
+          <div className="actions actions--center" data-dock-clear>
             <Magnetic>
               <Link className="btn btn--light btn--lg" href="/work">
                 See what I have built

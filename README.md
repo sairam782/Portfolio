@@ -2,7 +2,7 @@
 
 A Next.js site that presents my machine learning work the way a company launches a product: a cinematic hero, measured results, case studies, and an easy way to get in touch.
 
-Live: https://abhishek-drab-two-45.vercel.app
+Live: https://abhiai.vercel.app
 
 ## Run it
 
