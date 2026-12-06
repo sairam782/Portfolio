@@ -3513,6 +3513,32 @@ main,
   margin: 20px auto 34px;
 }
 
+/* ---------- demo video on a case study ---------- */
+
+.demo-video {
+  margin: 0;
+}
+
+.demo-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: #000;
+}
+
+.demo-video figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+#demo {
+  scroll-margin-top: 96px;
+}
+
 /* ---------- colour switcher ---------- */
 
 .theme-dock {

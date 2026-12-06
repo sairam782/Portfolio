@@ -113,6 +113,21 @@ export default async function CaseStudyPage({ params }) {
         </div>
       </section>
 
+      {study.video && (
+        <section className="section section--tight" id="demo" aria-label={`${study.shortTitle} demo video`}>
+          <div className="wrap">
+            <Reveal>
+              <figure className="demo-video">
+                <video controls playsInline preload="none" poster={study.video.poster} width={1280} height={720}>
+                  <source src={study.video.src} type="video/mp4" />
+                </video>
+                <figcaption>{study.video.caption}</figcaption>
+              </figure>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       <div className="wrap study-wrap">
         <Reveal as="section" className="study" aria-labelledby="context">
           <h2 id="context">The problem</h2>
@@ -166,13 +181,20 @@ export default async function CaseStudyPage({ params }) {
             </ul>
             {study.links.length > 0 && (
               <div className="link-row">
-                {study.links.map((link) => (
-                  <a className="btn btn--glass btn--sm" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.label} <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                ))}
+                {study.links.map((link) =>
+                  link.href.startsWith("#") ? (
+                    <a className="btn btn--glass btn--sm" key={link.href} href={link.href}>
+                      {link.label}
+                    </a>
+                  ) : (
+                    <a className="btn btn--glass btn--sm" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label} <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  )
+                )}
               </div>
             )}
+            {study.privateNote && <p className="note">{study.privateNote}</p>}
           </div>
         </Reveal>
       </div>
