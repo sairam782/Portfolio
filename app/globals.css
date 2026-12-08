@@ -3739,6 +3739,9 @@ main,
   border-radius: 50%;
   background: #06070b;
   overflow: hidden;
+  /* Safari ignores the rounded overflow clip while the layers inside spin, so clip twice */
+  clip-path: circle(50% at 50% 50%);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
   isolation: isolate;
   transform: scale(calc(1 + var(--level) * 0.14));
   box-shadow: 0 0 calc(var(--level) * var(--size) * 0.5) rgba(var(--c2-rgb), 0.75);
